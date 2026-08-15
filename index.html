@@ -113,7 +113,7 @@
 
   <div class="topbar">
     <div class="brand"><span class="leaf">●</span> <span data-chrome="app.title"></span></div>
-    <span class="ver">v2.8</span>
+    <span class="ver">v2.9</span>
     <div class="spacer"></div>
     <span class="ver" id="saveStatus" style="opacity:.75"></span><button class="btn sm" id="backupBtn" data-chrome="backup.btn" style="margin-right:2px"></button><button class="btn sm" id="exportBtn" data-chrome="export.btn" style="margin-right:2px"></button><span class="seg" id="themeSeg"><button data-theme-set="light" data-chrome="toggle.theme.light"></button><button data-theme-set="dark" data-chrome="toggle.theme.dark"></button></span>
     <span class="seg" id="langSeg"><button data-lang-set="en">EN</button><button data-lang-set="zh">中文</button></span>
@@ -835,6 +835,8 @@ const state={theme:"light",lang:"en",search:"",pageSize:15,page:0,edit:null,weig
   bcFilterCat:"all",bcSortBy:"period",bcSortDir:"desc",
   wkFilterCat:"all",wkSortDir:"desc",wkFreq:"week",
   doc:STORE.load("pan")||JSON.parse(JSON.stringify(DATA))};
+(function(){const seen=new Set();let mx=0;state.doc.items.forEach(i=>{const n=parseInt(i.id,10);if(!isNaN(n)&&n>mx)mx=n;});state.doc.items.forEach(i=>{let n=parseInt(i.id,10);if(isNaN(n)||seen.has(n))n=++mx;i.id=n;seen.add(n);});})();
+function nextItemId(){return state.doc.items.reduce((m,i)=>Math.max(m,parseInt(i.id,10)||0),0)+1;}
 
 /* ===== helpers ===== */
 const MONTHS_EN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -1109,7 +1111,7 @@ function wire(){
     const usedUp=inputToYm(document.getElementById("i_usedup").value);
     if(usedUp===null){alert("Used-up date must be YYYYMM or blank.");return;}
     const wo=parseFloat(document.getElementById("i_worig").value);
-    doc.items.push({id:state.nextId++,name,category:document.getElementById("i_cat").value,brand:document.getElementById("i_brand").value.trim(),
+    doc.items.push({id:nextItemId(),name,category:document.getElementById("i_cat").value,brand:document.getElementById("i_brand").value.trim(),
       qty:parseFloat(document.getElementById("i_qty").value)||1,cost:parseFloat(document.getElementById("i_cost").value)||0,
       purchased:purchased||"",usedUp:usedUp||null,weightOrig:isNaN(wo)?null:wo,netWeight:(function(){const x=parseFloat(document.getElementById("i_net").value);return isNaN(x)?null:x;})(),unit:document.getElementById("i_unit").value.trim()||"ml",
       inPan:document.getElementById("i_inpan").checked,note:"",deleted:false,weightLog:[]});
