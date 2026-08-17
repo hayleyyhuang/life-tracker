@@ -113,7 +113,7 @@
 
   <div class="topbar">
     <div class="brand"><span class="leaf">●</span> <span data-chrome="app.title"></span></div>
-    <span class="ver">v2.9</span>
+    <span class="ver">v3.0</span>
     <div class="spacer"></div>
     <span class="ver" id="saveStatus" style="opacity:.75"></span><button class="btn sm" id="backupBtn" data-chrome="backup.btn" style="margin-right:2px"></button><button class="btn sm" id="exportBtn" data-chrome="export.btn" style="margin-right:2px"></button><span class="seg" id="themeSeg"><button data-theme-set="light" data-chrome="toggle.theme.light"></button><button data-theme-set="dark" data-chrome="toggle.theme.dark"></button></span>
     <span class="seg" id="langSeg"><button data-lang-set="en">EN</button><button data-lang-set="zh">中文</button></span>
@@ -801,7 +801,7 @@ const STRINGS={
     "st.use":"In use","st.done":"Finished","st.declutter":"Declutter","pan.yes":"In pan","pan.no":"—",
     "action.add":"Add item","action.edit":"Edit","action.delete":"Delete","action.save":"Save","action.cancel":"Cancel","action.weight":"Weight","action.close":"Close",
     "search.ph":"Search","review.show":"Show","review.all":"All","review.showing":"Showing {n} of {m}","pg.prev":"Previous","pg.next":"Next","pg.of":"Page {a} of {b}","confirm.delete":"Delete this item?","empty":"No items match.","usedup.hint":"blank if still in use",
-    "filter.cat":"Category","filter.status":"Status","filter.pan":"In pan","filter.all":"All","filter.inpan":"In pan","filter.notpan":"Not in pan",
+    "filter.cat":"Category","filter.status":"Status","filter.pan":"In pan","filter.all":"All","filter.inpan":"In pan","filter.notpan":"Not in pan","filter.hidefin":"Hide finished","bc.from":"From (YYYYMM)","bc.to":"To (YYYYMM)","wk.showall":"Show all ({n})","wk.showfewer":"Show fewer",
     "sort.by":"Sort by","sort.purchased":"Purchased","sort.usedup":"Used up","sort.cost":"Cost","sort.name":"Name","sort.remaining":"Progress","sort.dir":"Direction",
     "view.month":"Monthly","view.year":"Yearly",
     "kpi.inuse":"In use","kpi.finished":"Finished (panned)","kpi.totalspent":"Total spent","kpi.spentYr":"Spent this year","kpi.stash":"Unfinished stash value","kpi.pannedYr":"Panned this year","kpi.items":"items",
@@ -832,8 +832,8 @@ const t=(k,v)=>{let s=(STRINGS[APP.lang]&&STRINGS[APP.lang][k])||STRINGS.en[k]||
 /* ===== state ===== */
 const state={theme:"light",lang:"en",search:"",pageSize:15,page:0,edit:null,weightItem:null,view:"month",nextId:1000,
   filterCat:"all",filterStatus:"all",filterPan:"all",sortBy:"purchased",sortDir:"desc",
-  bcFilterCat:"all",bcSortBy:"period",bcSortDir:"desc",
-  wkFilterCat:"all",wkSortDir:"desc",wkFreq:"week",
+  hideFinished:false,bcFrom:"",bcTo:"",bcFilterCat:"all",bcSortBy:"period",bcSortDir:"desc",
+  wkFilterCat:"all",wkSortDir:"desc",wkFreq:"week",wkShowAll:false,
   doc:STORE.load("pan")||JSON.parse(JSON.stringify(DATA))};
 (function(){const seen=new Set();let mx=0;state.doc.items.forEach(i=>{const n=parseInt(i.id,10);if(!isNaN(n)&&n>mx)mx=n;});state.doc.items.forEach(i=>{let n=parseInt(i.id,10);if(isNaN(n)||seen.has(n))n=++mx;i.id=n;seen.add(n);});})();
 function nextItemId(){return state.doc.items.reduce((m,i)=>Math.max(m,parseInt(i.id,10)||0),0)+1;}
@@ -900,6 +900,7 @@ function filteredItems(){
   let arr=liveItems().filter(i=>{
     if(state.filterCat!=="all"&&i.category!==state.filterCat)return false;
     if(state.filterStatus!=="all"&&statusOf(i)!==state.filterStatus)return false;
+    if(state.hideFinished&&statusOf(i)==="done")return false;
     if(state.filterPan==="in"&&!i.inPan)return false;
     if(state.filterPan==="out"&&i.inPan)return false;
     if(q&&![i.name,i.brand,catLabel(i.category),i.category,i.purchased,i.usedUp||""].join(" ").toLowerCase().includes(q))return false;
@@ -946,6 +947,7 @@ function reviewSection(){
       <label class="field">${t("filter.cat")}<select id="fCat">${optTag("all",t("filter.all"),state.filterCat)}${CATEGORIES.map(c=>optTag(c,catLabel(c),state.filterCat)).join("")}</select></label>
       <label class="field">${t("filter.status")}<select id="fStatus">${optTag("all",t("filter.all"),state.filterStatus)}${optTag("use",t("st.use"),state.filterStatus)}${optTag("done",t("st.done"),state.filterStatus)}${optTag("declutter",t("st.declutter"),state.filterStatus)}</select></label>
       <label class="field">${t("filter.pan")}<select id="fPan">${optTag("all",t("filter.all"),state.filterPan)}${optTag("in",t("filter.inpan"),state.filterPan)}${optTag("out",t("filter.notpan"),state.filterPan)}</select></label>
+      <label class="field checkfield" style="align-self:flex-end"><input type="checkbox" id="fHideFin" ${state.hideFinished?"checked":""}> ${t("filter.hidefin")}</label>
       <label class="field">${t("sort.by")}<select id="sortBy">${optTag("purchased",t("sort.purchased"),state.sortBy)}${optTag("usedup",t("sort.usedup"),state.sortBy)}${optTag("cost",t("sort.cost"),state.sortBy)}${optTag("name",t("sort.name"),state.sortBy)}${optTag("remaining",t("sort.remaining"),state.sortBy)}</select></label>
       <button class="btn icon" id="sortDir" title="${t("sort.dir")}">${state.sortDir==="asc"?"↑":"↓"}</button>
       <label class="field">${t("review.show")}<select id="pageSize">${[15,25,50,100].map(n=>`<option value="${n}" ${state.pageSize===n?"selected":""}>${n}</option>`).join("")}<option value="all" ${state.pageSize==="all"?"selected":""}>${t("review.all")}</option></select></label>
@@ -1040,6 +1042,10 @@ function insightsSection(){
     if(i.usedUp){const p=periodOf(i.usedUp);const o=(per[p]=per[p]||{p,bcount:0,bcost:0,fcount:0,fcost:0});o.fcount++;o.fcost+=(+i.cost||0);}
   });
   let periods=Object.values(per).map(x=>({...x,netqty:x.bcount-x.fcount,netval:x.bcost-x.fcost}));
+  const rangeKey=s=>{const d=String(s||"").replace(/\D/g,"");if(d.length<4)return"";return state.view==="year"?d.slice(0,4):(d.length>=6?d.slice(0,4)+"-"+d.slice(4,6):d.slice(0,4));};
+  const bcFromK=rangeKey(state.bcFrom),bcToK=rangeKey(state.bcTo);
+  if(bcFromK)periods=periods.filter(x=>x.p>=bcFromK);
+  if(bcToK)periods=periods.filter(x=>x.p<=bcToK);
   const bcDir=state.bcSortDir==="asc"?1:-1;
   const bcKey=x=>{switch(state.bcSortBy){case"bought":return x.bcount;case"spend":return x.bcost;case"finished":return x.fcount;case"finishedval":return x.fcost;case"netqty":return x.netqty;case"netval":return x.netval;default:return x.p;}};
   periods.sort((a,b)=>{const ka=bcKey(a),kb=bcKey(b);return ka<kb?-bcDir:ka>kb?bcDir:0;});
@@ -1065,7 +1071,8 @@ function insightsSection(){
   const weeks=Object.keys(byWeek).sort((a,b)=>a<b?-wkDir:a>b?wkDir:0);
   const round1=n=>Math.round(n*10)/10;
   const wkCell=o=>o?Object.entries(o).map(([u,v])=>round1(v)+" "+u).join(" + "):"";
-  const wkRows=weeks.map(w=>`<tr><td class="l">${pLabel(w)}</td>${catsPresent.map(c=>`<td class="num">${wkCell(byWeek[w][c])}</td>`).join("")}</tr>`).join("");
+  const wkShown=state.wkShowAll?weeks:weeks.slice(0,12);
+  const wkRows=wkShown.map(w=>`<tr><td class="l">${pLabel(w)}</td>${catsPresent.map(c=>`<td class="num">${wkCell(byWeek[w][c])}</td>`).join("")}</tr>`).join("");
 
   return `<section class="section"><h2>${t("sec.insights.title")}</h2>
     <div class="rowflex" style="margin-bottom:16px">
@@ -1081,6 +1088,8 @@ function insightsSection(){
     <div class="subcard"><div class="eyebrow">${t("bc.title")}</div>
       <div class="rowflex">
         <label class="field">${t("filter.cat")}<select id="bcFCat">${optTag("all",t("filter.all"),state.bcFilterCat)}${CATEGORIES.map(c=>optTag(c,catLabel(c),state.bcFilterCat)).join("")}</select></label>
+        <label class="field">${t("bc.from")}<input id="bcFrom" value="${state.bcFrom}" placeholder="202601" style="max-width:120px"></label>
+        <label class="field">${t("bc.to")}<input id="bcTo" value="${state.bcTo}" placeholder="202612" style="max-width:120px"></label>
         <label class="field">${t("sort.by")}<select id="bcSortBy">${optTag("period",t("bc.period"),state.bcSortBy)}${optTag("bought",t("bc.bought"),state.bcSortBy)}${optTag("spend",t("bc.boughtcost"),state.bcSortBy)}${optTag("finished",t("bc.finished"),state.bcSortBy)}${optTag("finishedval",t("bc.finishedcost"),state.bcSortBy)}${optTag("netqty",t("bc.netqty"),state.bcSortBy)}${optTag("netval",t("bc.netval"),state.bcSortBy)}</select></label>
         <button class="btn icon" id="bcSortDir" title="${t("sort.dir")}">${state.bcSortDir==="asc"?"↑":"↓"}</button>
       </div>
@@ -1094,7 +1103,7 @@ function insightsSection(){
         <span class="seg"><button class="${state.wkFreq==="week"?"on":""}" data-wkfreq="week">${t("freq.week")}</button><button class="${state.wkFreq==="month"?"on":""}" data-wkfreq="month">${t("freq.month")}</button><button class="${state.wkFreq==="year"?"on":""}" data-wkfreq="year">${t("freq.year")}</button></span>
         <button class="btn icon" id="wkSortDir" title="${t("sort.dir")}">${state.wkSortDir==="asc"?"↑":"↓"}</button>
       </div>
-      ${weeks.length?`<div class="table-wrap"><table><thead><tr><th class="l">${t("bc.period")}</th>${catsPresent.map(c=>`<th>${catLabel(c)}</th>`).join("")}</tr></thead><tbody>${wkRows}</tbody></table></div>`:`<div style="color:var(--muted)">${t("wk.none")}</div>`}
+      ${weeks.length?`<div class="table-wrap"><table><thead><tr><th class="l">${t("bc.period")}</th>${catsPresent.map(c=>`<th>${catLabel(c)}</th>`).join("")}</tr></thead><tbody>${wkRows}</tbody></table></div>${weeks.length>12?`<div style="margin-top:10px"><button class="btn sm" id="wkToggle">${state.wkShowAll?t("wk.showfewer"):t("wk.showall",{n:weeks.length})}</button></div>`:""}`:`<div style="color:var(--muted)">${t("wk.none")}</div>`}
     </div>
   </section>`;
 }
@@ -1122,16 +1131,20 @@ function wire(){
   const fc=document.getElementById("fCat");if(fc)fc.onchange=e=>{state.filterCat=e.target.value;state.page=0;render();};
   const fs=document.getElementById("fStatus");if(fs)fs.onchange=e=>{state.filterStatus=e.target.value;state.page=0;render();};
   const fp=document.getElementById("fPan");if(fp)fp.onchange=e=>{state.filterPan=e.target.value;state.page=0;render();};
+  const fhf=document.getElementById("fHideFin");if(fhf)fhf.onchange=e=>{state.hideFinished=e.target.checked;state.page=0;render();};
   const so=document.getElementById("sortBy");if(so)so.onchange=e=>{state.sortBy=e.target.value;state.page=0;render();};
   const sd=document.getElementById("sortDir");if(sd)sd.onclick=()=>{state.sortDir=state.sortDir==="asc"?"desc":"asc";state.page=0;render();};
   const scrollReview=()=>{const s=document.getElementById("panReview");if(s)s.scrollIntoView({behavior:"smooth",block:"start"});};
   const pp=document.getElementById("pgPrev");if(pp)pp.onclick=()=>{if(state.page>0){state.page--;render();scrollReview();}};
   const pn=document.getElementById("pgNext");if(pn)pn.onclick=()=>{state.page++;render();scrollReview();};
   const bfc=document.getElementById("bcFCat");if(bfc)bfc.onchange=e=>{state.bcFilterCat=e.target.value;render();};
+  const bcf=document.getElementById("bcFrom");if(bcf)bcf.onchange=e=>{state.bcFrom=e.target.value;render();};
+  const bct=document.getElementById("bcTo");if(bct)bct.onchange=e=>{state.bcTo=e.target.value;render();};
   const bsb=document.getElementById("bcSortBy");if(bsb)bsb.onchange=e=>{state.bcSortBy=e.target.value;render();};
   const bsd=document.getElementById("bcSortDir");if(bsd)bsd.onclick=()=>{state.bcSortDir=state.bcSortDir==="asc"?"desc":"asc";render();};
   const wfc=document.getElementById("wkFCat");if(wfc)wfc.onchange=e=>{state.wkFilterCat=e.target.value;render();};
   const wsd=document.getElementById("wkSortDir");if(wsd)wsd.onclick=()=>{state.wkSortDir=state.wkSortDir==="asc"?"desc":"asc";render();};
+  const wkt=document.getElementById("wkToggle");if(wkt)wkt.onclick=()=>{state.wkShowAll=!state.wkShowAll;render();};
   document.querySelectorAll("[data-wkfreq]").forEach(b=>b.onclick=()=>{state.wkFreq=b.dataset.wkfreq;render();});
   document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{state.view=b.dataset.view;render();});
   document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(confirm(t("confirm.delete"))){const i=doc.items.find(x=>x.id===+b.dataset.del&&!x.deleted);if(i)i.deleted=true;render();}});
