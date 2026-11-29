@@ -113,7 +113,7 @@
 
   <div class="topbar">
     <div class="brand"><span class="leaf">●</span> <span data-chrome="app.title"></span></div>
-    <span class="ver">v3.0</span>
+    <span class="ver">v3.2</span>
     <div class="spacer"></div>
     <span class="ver" id="saveStatus" style="opacity:.75"></span><button class="btn sm" id="backupBtn" data-chrome="backup.btn" style="margin-right:2px"></button><button class="btn sm" id="exportBtn" data-chrome="export.btn" style="margin-right:2px"></button><span class="seg" id="themeSeg"><button data-theme-set="light" data-chrome="toggle.theme.light"></button><button data-theme-set="dark" data-chrome="toggle.theme.dark"></button></span>
     <span class="seg" id="langSeg"><button data-lang-set="en">EN</button><button data-lang-set="zh">中文</button></span>
@@ -548,23 +548,23 @@ function hicbc(ani,cb){if(ani<=HICBC_LOW)return 0;if(ani>=HICBC_HIGH)return cb;r
 const STRINGS={
   en:{
     "sec.input.title":"Record a payslip","sec.review.title":"Review & edit","sec.insights.title":"Insights",
-    "f.month":"Month","f.salary":"Salary","f.pension":"Pension","f.pretax":"BAYE + holiday","f.paye":"PAYE tax","f.ni":"NI","f.saye":"SAYE","f.dental":"Dental","f.gross":"Gross","f.net":"Net pay","f.taxcode":"Tax code","f.note":"Note",
+    "f.month":"Month","f.salary":"Salary","f.pension":"Pension","f.pretax":"BAYE + holiday","f.paye":"PAYE tax","f.ni":"NI","f.bonus":"Bonus","f.saye":"SAYE","f.dental":"Dental","f.gross":"Gross","f.net":"Net pay","f.taxcode":"Tax code","f.note":"Note",
     "action.add":"Add payslip","action.edit":"Edit","action.delete":"Delete","action.save":"Save","action.cancel":"Cancel",
-    "search.year":"Filter by year (e.g. 2025)","review.show":"Show","review.all":"All","review.showing":"Showing {n} of {m}","confirm.delete":"Delete this payslip?","empty":"No payslips match.",
+    "search.year":"Filter by year (e.g. 2025)","review.total":"Total · {n} mo","review.show":"Show","review.all":"All","review.showing":"Showing {n} of {m}","confirm.delete":"Delete this payslip?","empty":"No payslips match.",
     "wi.title":"Net pay what-if (2026/27)",
     "wi.salary":"Annual salary","wi.bonus":"Annual bonus","wi.pensionpct":"Pension (% of salary)","wi.bonussac":"Bonus into pension","wi.baye":"BAYE (pre-tax)","wi.holiday":"Holiday purchase (pre-tax)","wi.saye":"SAYE (from net)","wi.dental":"Dental (from net)",
-    "wi.taxable":"Taxable gross","wi.incometax":"Income tax","wi.nino":"National Insurance","wi.posttax":"SAYE + dental","wi.netyear":"Net pay / year","wi.netmonth":"Net pay / month","wi.pension":"Pension","wi.perYear":"/yr","wi.perMonth":"/mo","wi.annual":"Annual","wi.monthly":"Monthly",
+    "wi.taxable":"Taxable gross","wi.incometax":"Income tax","wi.nino":"National Insurance","wi.posttax":"SAYE + dental","wi.netyear":"Net pay / year","wi.netmonth":"Net pay / month","wi.pension":"Pension","wi.perYear":"/yr","wi.perMonth":"/mo","wi.annual":"Annual","wi.monthly":"Monthly","wi.holidaydays":"Holiday purchase (days)","wi.days":"days","wi.pensiontitle":"Yearly pension contributions","wi.pensionemployee":"Your contribution","wi.pensionemployer":"Employer (10%)","wi.pensiontotal":"Total into pension","wi.employernote":"Employer adds 10% when you contribute at least 5.3%.",
     "cb.title":"Child Benefit & pension target","cb.ani":"Adjusted net income","cb.status":"Status","cb.full":"Full Child Benefit","cb.taper":"Partial (tapered)","cb.none":"Fully clawed back","cb.keep":"You keep","cb.target":"Extra pension to keep full Child Benefit","cb.targetnone":"Already under 60,000 — full Child Benefit kept.","cb.thresh":"Full below 60,000 · nil above 80,000",
     "fy.title":"Financial-year totals","fy.year":"Tax year","fy.months":"Months","fy.salary":"Salary","fy.pension":"Pension","fy.tax":"Tax","fy.ni":"NI","fy.net":"Net"
   },
   zh:{
     "sec.input.title":"记录工资单","sec.review.title":"查看与编辑","sec.insights.title":"分析洞察",
-    "f.month":"月份","f.salary":"工资","f.pension":"养老金","f.pretax":"BAYE + 购假","f.paye":"所得税","f.ni":"国民保险","f.saye":"SAYE","f.dental":"牙科","f.gross":"应税总额","f.net":"实发工资","f.taxcode":"税码","f.note":"备注",
+    "f.month":"月份","f.salary":"工资","f.pension":"养老金","f.pretax":"BAYE + 购假","f.paye":"所得税","f.ni":"国民保险","f.bonus":"奖金","f.saye":"SAYE","f.dental":"牙科","f.gross":"应税总额","f.net":"实发工资","f.taxcode":"税码","f.note":"备注",
     "action.add":"添加工资单","action.edit":"编辑","action.delete":"删除","action.save":"保存","action.cancel":"取消",
-    "search.year":"按年份筛选（如 2025）","review.show":"显示","review.all":"全部","review.showing":"显示 {n} / {m}","confirm.delete":"删除这条工资单？","empty":"没有匹配的工资单。",
+    "search.year":"按年份筛选（如 2025）","review.total":"合计 · {n} 个月","review.show":"显示","review.all":"全部","review.showing":"显示 {n} / {m}","confirm.delete":"删除这条工资单？","empty":"没有匹配的工资单。",
     "wi.title":"实发工资模拟 (2026/27)",
     "wi.salary":"年薪","wi.bonus":"年度奖金","wi.pensionpct":"养老金（占工资 %）","wi.bonussac":"奖金转入养老金","wi.baye":"BAYE（税前）","wi.holiday":"购买假期（税前）","wi.saye":"SAYE（税后）","wi.dental":"牙科（税后）",
-    "wi.taxable":"应税总额","wi.incometax":"所得税","wi.nino":"国民保险","wi.posttax":"SAYE + 牙科","wi.netyear":"每年实发","wi.netmonth":"每月实发","wi.pension":"养老金","wi.perYear":"/年","wi.perMonth":"/月","wi.annual":"年度","wi.monthly":"每月",
+    "wi.taxable":"应税总额","wi.incometax":"所得税","wi.nino":"国民保险","wi.posttax":"SAYE + 牙科","wi.netyear":"每年实发","wi.netmonth":"每月实发","wi.pension":"养老金","wi.perYear":"/年","wi.perMonth":"/月","wi.annual":"年度","wi.monthly":"每月","wi.holidaydays":"购买假期（天数）","wi.days":"天","wi.pensiontitle":"年度养老金缴纳","wi.pensionemployee":"本人缴纳","wi.pensionemployer":"雇主（10%）","wi.pensiontotal":"养老金合计","wi.employernote":"当您缴纳至少 5.3% 时，雇主额外缴纳 10%。",
     "cb.title":"儿童福利与养老金目标","cb.ani":"调整后净收入","cb.status":"状态","cb.full":"全额儿童福利","cb.taper":"部分（递减）","cb.none":"全部收回","cb.keep":"你保留","cb.target":"保留全额儿童福利所需额外养老金","cb.targetnone":"已低于 60,000 — 保留全额儿童福利。","cb.thresh":"低于 60,000 全额 · 高于 80,000 归零",
     "fy.title":"各财政年度合计","fy.year":"税务年度","fy.months":"月数","fy.salary":"工资","fy.pension":"养老金","fy.tax":"税","fy.ni":"国民保险","fy.net":"实发"
   }
@@ -573,7 +573,7 @@ const t=(k,v)=>{let s=(STRINGS[APP.lang]&&STRINGS[APP.lang][k])||STRINGS.en[k]||
 
 const state={
   search:"", pageSize:3, edit:null,
-  whatif:{salary:91800, bonus:0, pensionPct:5.3, bonusSac:0, baye:1800, holiday:1765, saye:6000, dental:271},
+  whatif:{salary:93640, bonus:0, pensionPct:5.3, bonusSac:0, baye:1800, holidayDays:0, saye:6000, dental:271},
   doc: STORE.load("pay")||JSON.parse(JSON.stringify(DATA))
 };
 
@@ -587,12 +587,17 @@ function liveRows(){return state.doc.rows.filter(r=>!r.deleted);}
 function computeWhatIf(w){
   const regPension=(+w.salary||0)*(+w.pensionPct||0)/100;
   const totalPension=regPension+(+w.bonusSac||0);
-  const taxable=Math.max(0,(+w.salary||0)+(+w.bonus||0)-totalPension-(+w.baye||0)-(+w.holiday||0));
+  const dailyRate=(+w.salary||0)/260;
+  const holidayDays=(+w.holidayDays||0);
+  const holidayAmt=dailyRate*holidayDays;
+  const employerPension=((+w.pensionPct||0)>=5.3?(+w.salary||0)*0.10:0);
+  const yearlyPension=totalPension+employerPension;
+  const taxable=Math.max(0,(+w.salary||0)+(+w.bonus||0)-totalPension-(+w.baye||0)-holidayAmt);
   const tax=incomeTax(taxable), ni=employeeNI(taxable);
   const postTax=(+w.saye||0)+(+w.dental||0);
   const net=taxable-tax-ni-postTax;
   const ani=taxable, cb=childBenefitYear(1), charge=hicbc(ani,cb);
-  return {regPension,totalPension,taxable,tax,ni,postTax,net,ani,cb,charge,keep:cb-charge,extraPension:Math.max(0,ani-HICBC_LOW)};
+  return {regPension,totalPension,dailyRate,holidayDays,holidayAmt,employerPension,yearlyPension,taxable,tax,ni,postTax,net,ani,cb,charge,keep:cb-charge,extraPension:Math.max(0,ani-HICBC_LOW)};
 }
 
 function captureFocus(){const el=document.activeElement;if(!el||!el.id)return null;let sel=null;try{sel={s:el.selectionStart,e:el.selectionEnd};}catch(e){}return{id:el.id,sel};}
@@ -611,13 +616,14 @@ function inputSection(){
   return `<section class="section"><h2>${t("sec.input.title")}</h2>
     <div class="grid">
       <label class="field">${t("f.month")}<input id="i_month" placeholder="YYYYMM"></label>
-      <label class="field">${t("f.salary")}<input type="number" step="0.01" id="i_salary" value="${last.salary||""}"></label>
+      <label class="field">${t("f.salary")}<input type="number" step="0.01" id="i_salary" value="7803.33"></label>
+      <label class="field">${t("f.bonus")}<input type="number" step="0.01" id="i_bonus" placeholder="0"></label>
       <label class="field">${t("f.pension")}<input type="number" step="0.01" id="i_pension" placeholder="e.g. -405"></label>
       <label class="field">${t("f.pretax")}<input type="number" step="0.01" id="i_pretax" placeholder="e.g. -297"></label>
       <label class="field">${t("f.paye")}<input type="number" step="0.01" id="i_paye"></label>
       <label class="field">${t("f.ni")}<input type="number" step="0.01" id="i_ni"></label>
-      <label class="field">${t("f.saye")}<input type="number" step="0.01" id="i_saye"></label>
-      <label class="field">${t("f.dental")}<input type="number" step="0.01" id="i_dental"></label>
+      <label class="field">${t("f.saye")}<input type="number" step="0.01" id="i_saye" value="-500"></label>
+      <label class="field">${t("f.dental")}<input type="number" step="0.01" id="i_dental" value="-22.6"></label>
     </div>
     <div style="margin-top:14px"><button class="btn primary" id="addBtn">${t("action.add")}</button></div></section>`;
 }
@@ -629,10 +635,13 @@ function filteredRows(){
 function reviewSection(){
   const all=filteredRows();
   const rows=state.pageSize==="all"?all:all.slice(0,state.pageSize);
+  const sum=k=>all.reduce((s,r)=>s+(+r[k]||0),0);
+  const totalRow=all.length?`<tr style="border-top:2px solid var(--line);font-weight:700"><td class="l">${t("review.total",{n:all.length})}</td><td></td><td class="num">${money(sum("salary"))}</td><td class="num">${money(sum("bonus"))}</td><td class="num">${money(sum("pension"))}</td><td class="num">${money(sum("gross"))}</td><td class="num">${money(sum("paye"))}</td><td class="num">${money(sum("ni"))}</td><td class="num">${money(sum("saye"))}</td><td class="num">${money(sum("dental"))}</td><td class="num">${money(sum("net"))}</td><td></td></tr>`:"";
   const body=rows.map(r=>`<tr>
       <td class="l">${fmtMonth(r.month)}</td>
       <td class="l" style="color:var(--muted)">${r.taxCode||""}</td>
       <td class="num">${money(r.salary)}</td>
+      <td class="num">${r.bonus?money(r.bonus):""}</td>
       <td class="num">${money(r.pension)}</td>
       <td class="num">${money(r.gross)}</td>
       <td class="num">${money(r.paye)}</td>
@@ -641,14 +650,14 @@ function reviewSection(){
       <td class="num">${money(r.dental)}</td>
       <td class="num" style="font-weight:700">${money(r.net)}</td>
       <td style="text-align:right;white-space:nowrap"><button class="btn sm ghost" data-edit="${r.month}">${t("action.edit")}</button> <button class="btn sm danger" data-del="${r.month}">${t("action.delete")}</button></td>
-    </tr>`).join("");
+    </tr>`).join("")+totalRow;
   return `<section class="section"><h2>${t("sec.review.title")}</h2>
     <div class="rowflex">
       <label class="field" style="flex:1;min-width:200px">${t("search.year")}<input id="searchBox" value="${state.search.replace(/"/g,"&quot;")}"></label>
       <label class="field">${t("review.show")}<select id="pageSize">${[3,15,25,50,100].map(n=>`<option value="${n}" ${state.pageSize===n?"selected":""}>${n}</option>`).join("")}<option value="all" ${state.pageSize==="all"?"selected":""}>${t("review.all")}</option></select></label>
     </div>
     ${rows.length?`<div class="table-wrap"><table><thead><tr>
-      <th class="l">${t("f.month")}</th><th class="l">${t("f.taxcode")}</th><th>${t("f.salary")}</th><th>${t("f.pension")}</th><th>${t("f.gross")}</th><th>${t("f.paye")}</th><th>${t("f.ni")}</th><th>${t("f.saye")}</th><th>${t("f.dental")}</th><th>${t("f.net")}</th><th></th>
+      <th class="l">${t("f.month")}</th><th class="l">${t("f.taxcode")}</th><th>${t("f.salary")}</th><th>${t("f.bonus")}</th><th>${t("f.pension")}</th><th>${t("f.gross")}</th><th>${t("f.paye")}</th><th>${t("f.ni")}</th><th>${t("f.saye")}</th><th>${t("f.dental")}</th><th>${t("f.net")}</th><th></th>
     </tr></thead><tbody>${body}</tbody></table></div>
     <div class="eyebrow" style="margin-top:10px">${t("review.showing",{n:rows.length,m:all.length})}</div>`:`<div style="color:var(--muted)">${t("empty")}</div>`}</section>`;
 }
@@ -661,6 +670,7 @@ function editModal(){
     <h3>${fmtMonth(r.month)}</h3>
     <div class="grid">
       ${f("salary",t("f.salary"),r.salary)}
+      ${f("bonus",t("f.bonus"),r.bonus)}
       ${f("pension",t("f.pension"),r.pension)}
       ${f("pretax",t("f.pretax"),r.preTax)}
       ${f("paye",t("f.paye"),r.paye)}
@@ -686,7 +696,7 @@ function insightsSection(){
       ${wf("pensionPct",t("wi.pensionpct"),w.pensionPct,"0.1")}
       ${wf("bonusSac",t("wi.bonussac"),w.bonusSac)}
       ${wf("baye",t("wi.baye"),w.baye)}
-      ${wf("holiday",t("wi.holiday"),w.holiday)}
+      ${wf("holidayDays",t("wi.holidaydays"),w.holidayDays)}
       ${wf("saye",t("wi.saye"),w.saye)}
       ${wf("dental",t("wi.dental"),w.dental)}
     </div>
@@ -700,7 +710,7 @@ function insightsSection(){
 }
 
 function recomputeWhatIf(){
-  ["salary","bonus","pensionPct","bonusSac","baye","holiday","saye","dental"].forEach(id=>{
+  ["salary","bonus","pensionPct","bonusSac","baye","holidayDays","saye","dental"].forEach(id=>{
     const el=document.getElementById("wi_"+id);if(el)state.whatif[id]=el.value===""?0:parseFloat(el.value);
   });
   const w=state.whatif, r=computeWhatIf(w);
@@ -712,13 +722,20 @@ function recomputeWhatIf(){
       <tr><td>+ ${t("wi.bonus")}</td><td class="num">${money(w.bonus)}</td><td class="num">${money(w.bonus/12,true)}</td></tr>
       <tr><td>− ${t("wi.pension")}</td><td class="num">−${money(r.totalPension)}</td><td class="num">−${money(r.totalPension/12,true)}</td></tr>
       <tr><td>− ${t("wi.baye")}</td><td class="num">−${money(w.baye)}</td><td class="num">−${money(w.baye/12,true)}</td></tr>
-      <tr><td>− ${t("wi.holiday")}</td><td class="num">−${money(w.holiday)}</td><td class="num">−${money(w.holiday/12,true)}</td></tr>
+      <tr><td>− ${t("wi.holiday")} <span style="color:var(--muted);font-weight:400">(${r.holidayDays} ${t("wi.days")} @ ${money(r.dailyRate,true)})</span></td><td class="num">−${money(r.holidayAmt)}</td><td class="num">−${money(r.holidayAmt/12,true)}</td></tr>
       <tr class="total"><td>${t("wi.taxable")}</td><td>${money(r.taxable)}</td><td>${money(r.taxable/12,true)}</td></tr>
       <tr><td>− ${t("wi.incometax")}</td><td class="num neg">−${money(r.tax)}</td><td class="num neg">−${money(r.tax/12,true)}</td></tr>
       <tr><td>− ${t("wi.nino")}</td><td class="num neg">−${money(r.ni)}</td><td class="num neg">−${money(r.ni/12,true)}</td></tr>
       <tr><td>− ${t("wi.posttax")}</td><td class="num neg">−${money(r.postTax)}</td><td class="num neg">−${money(r.postTax/12,true)}</td></tr>
       <tr class="total"><td>${t("wi.netyear")}</td><td>${money(r.net)}</td><td>${money(r.net/12,true)}</td></tr>
-    </table>`;
+    </table>
+    <div class="eyebrow" style="margin-top:14px">${t("wi.pensiontitle")}</div>
+    <table class="breakdown">
+      <tr><td></td><td style="color:var(--muted);font-weight:600">${t("wi.annual")}</td><td style="color:var(--muted);font-weight:600">${t("wi.monthly")}</td></tr>
+      <tr><td>${t("wi.pensionemployee")}</td><td class="num">${money(r.totalPension)}</td><td class="num">${money(r.totalPension/12,true)}</td></tr>
+      <tr><td>${t("wi.pensionemployer")}</td><td class="num">${money(r.employerPension)}</td><td class="num">${money(r.employerPension/12,true)}</td></tr>
+      <tr class="total"><td>${t("wi.pensiontotal")}</td><td class="num">${money(r.yearlyPension)}</td><td class="num">${money(r.yearlyPension/12,true)}</td></tr>
+    </table>${r.employerPension===0?`<div class="sub" style="margin-top:6px;color:var(--muted)">${t("wi.employernote")}</div>`:""}`;
   const cb=document.getElementById("cbResult");
   if(cb){
     const status=r.ani<=HICBC_LOW?`<span class="pill ok">${t("cb.full")}</span>`:r.ani>=HICBC_HIGH?`<span class="pill warn">${t("cb.none")}</span>`:`<span class="pill warn">${t("cb.taper")}</span>`;
@@ -754,10 +771,10 @@ function wire(){
     if(!ym){alert("Enter the month as YYYYMM, e.g. 202607");return;}
     if(liveRows().some(r=>r.month===ym)){alert("A payslip for "+ym+" already exists.");return;}
     const g=id=>{const v=document.getElementById(id).value;return v===""?null:parseFloat(v);};
-    const salary=g("i_salary"),pretax=g("i_pretax")||0,pension=g("i_pension")||0,paye=g("i_paye")||0,ni=g("i_ni")||0,saye=g("i_saye"),dental=g("i_dental");
-    const gross=(salary||0)+pretax+pension;const net=gross+paye+ni+(saye||0)+(dental||0);
+    const salary=g("i_salary"),bonus=g("i_bonus")||0,pretax=g("i_pretax")||0,pension=g("i_pension")||0,paye=g("i_paye")||0,ni=g("i_ni")||0,saye=g("i_saye"),dental=g("i_dental");
+    const gross=(salary||0)+bonus+pretax+pension;const net=gross+paye+ni+(saye||0)+(dental||0);
     const y=+ym.slice(0,4),m=+ym.slice(5,7);const fy=m>=4?`${y}/${String(y+1).slice(2)}`:`${y-1}/${String(y).slice(2)}`;
-    doc.rows.push({month:ym,date:ym+"-15",fy,taxCode:"",salary,preTax:pretax,pension,gross,paye,ni,saye,dental,net,note:"",deleted:false,source:"manual"});
+    doc.rows.push({month:ym,date:ym+"-15",fy,taxCode:"",salary,bonus,preTax:pretax,pension,gross,paye,ni,saye,dental,net,note:"",deleted:false,source:"manual"});
     doc.rows.sort((a,b)=>a.month.localeCompare(b.month));render();
   };
   const sb=document.getElementById("searchBox");if(sb)sb.oninput=e=>{state.search=e.target.value;render();};
@@ -771,15 +788,15 @@ function wire(){
   if(es)es.onclick=()=>{
     const r=liveRows().find(x=>x.month===state.edit);if(!r){state.edit=null;render();return;}
     const g=id=>{const el=document.getElementById("e_"+id);const v=el.value;return v===""?null:parseFloat(v);};
-    r.salary=g("salary");r.pension=g("pension")||0;r.preTax=g("pretax")||0;r.paye=g("paye")||0;r.ni=g("ni")||0;r.saye=g("saye");r.dental=g("dental");
-    r.gross=(r.salary||0)+(r.preTax||0)+(r.pension||0);
+    r.salary=g("salary");r.bonus=g("bonus")||0;r.pension=g("pension")||0;r.preTax=g("pretax")||0;r.paye=g("paye")||0;r.ni=g("ni")||0;r.saye=g("saye");r.dental=g("dental");
+    r.gross=(r.salary||0)+(r.bonus||0)+(r.preTax||0)+(r.pension||0);
     r.net=(r.gross||0)+(r.paye||0)+(r.ni||0)+(r.saye||0)+(r.dental||0);
     state.edit=null;render();
   };
   ["salary","bonus","pensionPct","bonusSac","baye","holiday","saye","dental"].forEach(id=>{const el=document.getElementById("wi_"+id);if(el)el.oninput=recomputeWhatIf;});
 }
 
-function exportRows(){const rows=state.doc.rows.filter(r=>!r.deleted).sort((a,b)=>a.month.localeCompare(b.month)).map(r=>[r.month,r.fy,r.salary,r.pension,r.gross,r.paye,r.ni,r.saye,r.dental,r.net]);return {filename:"pay-summary",headers:["Month","Tax year","Salary","Pension","Gross","PAYE","NI","SAYE","Dental","Net"],rows};}
+function exportRows(){const rows=state.doc.rows.filter(r=>!r.deleted).sort((a,b)=>a.month.localeCompare(b.month)).map(r=>[r.month,r.fy,r.salary,r.bonus,r.pension,r.gross,r.paye,r.ni,r.saye,r.dental,r.net]);return {filename:"pay-summary",headers:["Month","Tax year","Salary","Bonus","Pension","Gross","PAYE","NI","SAYE","Dental","Net"],rows};}
 function exportSheets(){const e=exportRows();return {filename:e.filename,sheets:[{name:"Payslips",headers:e.headers,rows:e.rows}]};}
 return { render, getDoc:()=>state.doc, exportRows, exportSheets };
 })();
