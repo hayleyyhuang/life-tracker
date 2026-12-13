@@ -104,8 +104,8 @@
   .bartrack{background:color-mix(in srgb,var(--line) 60%,var(--surface));border-radius:999px;overflow:hidden;width:110px}
   .sub{font-size:11px;color:var(--muted)}
   .modal{max-height:90vh;overflow:auto}
-  html[data-accent="pan"]{--bg:#fbe6ee;--surface:#ffffff;--surface-2:#fdeef4;--ink:#3a1f2b;--muted:#8a6673;--line:#f2cdda;--primary:#c94f86;--primary-ink:#fff;--pos:#157a3a;--neg:#c62525;--accent2:#9750c9;--danger:#c23a5e}
-  html[data-theme="dark"][data-accent="pan"]{--bg:#1a0e14;--surface:#26141d;--surface-2:#321a26;--ink:#f7e9ef;--muted:#c7a5b3;--line:#48283a;--primary:#f191b4;--primary-ink:#2a0f1a;--pos:#4cd583;--neg:#ff6f6f;--accent2:#c9a0f7;--danger:#e88aa4}
+  html[data-accent="pan"]{--bg:#fbe6ee;--surface:#ffffff;--surface-2:#fdeef4;--ink:#3a1f2b;--muted:#8a6673;--line:#f2cdda;--primary:#c94f86;--primary-ink:#fff;--pos:#157a3a;--neg:#c62525;--accent2:#9750c9;--danger:#c23a5e}html[data-accent="retire"]{--bg:#e7f0fb;--surface:#ffffff;--surface-2:#f0f6fd;--ink:#15304a;--muted:#5e7892;--line:#cfe0f2;--primary:#2f6fb0;--primary-ink:#fff;--pos:#157a3a;--neg:#c62525;--accent2:#4f86cf;--danger:#c23a5e}
+  html[data-theme="dark"][data-accent="pan"]{--bg:#1a0e14;--surface:#26141d;--surface-2:#321a26;--ink:#f7e9ef;--muted:#c7a5b3;--line:#48283a;--primary:#f191b4;--primary-ink:#2a0f1a;--pos:#4cd583;--neg:#ff6f6f;--accent2:#c9a0f7;--danger:#e88aa4}html[data-theme="dark"][data-accent="retire"]{--bg:#0e1a28;--surface:#15273a;--surface-2:#1d3350;--ink:#e9f1fa;--muted:#a5bdd6;--line:#2a4056;--primary:#7fb3e6;--primary-ink:#0e1a28;--pos:#4cd583;--neg:#ff6f6f;--accent2:#9ec2ef;--danger:#e88aa4}
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -113,7 +113,7 @@
 
   <div class="topbar">
     <div class="brand"><span class="leaf">●</span> <span data-chrome="app.title"></span></div>
-    <span class="ver">v3.4</span>
+    <span class="ver">v3.5</span>
     <div class="spacer"></div>
     <span class="ver" id="saveStatus" style="opacity:.75"></span><button class="btn sm" id="backupBtn" data-chrome="backup.btn" style="margin-right:2px"></button><button class="btn sm" id="exportBtn" data-chrome="export.btn" style="margin-right:2px"></button><span class="seg" id="themeSeg"><button data-theme-set="light" data-chrome="toggle.theme.light"></button><button data-theme-set="dark" data-chrome="toggle.theme.dark"></button></span>
     <span class="seg" id="langSeg"><button data-lang-set="en">EN</button><button data-lang-set="zh">中文</button></span>
@@ -1223,17 +1223,17 @@ function exportSheets(){
 return {render, getDoc:()=>state.doc, exportRows, exportSheets};
 })();
 const Retire=(function(){
-  const DEFAULT={dob:"1990-08",savings:0,pension:0,monthlyPension:0,monthlySavings:0,returnPct:5,inflationPct:2.5,spendYear:40000,legacy:0,niStartYear:2012,endAge:95,statePensionYear:11973,spaOverride:"",testAge:60};
+  const DEFAULT={dob:"1990-08",salary:93640,pensionOwnPct:5.3,pensionEmployerPct:10,savings:0,pension:0,monthlySavings:0,returnPct:5,inflationPct:2.5,spendYear:40000,legacy:0,niStartYear:2014,endAge:95,statePensionYear:11973,spaOverride:"",testAge:60};
   const STRINGS={
    en:{
     "sec.input":"Your details & assumptions","sec.insights":"Your retirement outlook",
     "f.dob":"Date of birth (YYYYMM)","f.savings":"Current savings / ISA / investments (£)","f.pension":"Current private pension pot (£)",
-    "f.mpen":"Monthly pension contribution (£, you + employer)","f.msav":"Monthly savings contribution (£)",
+    "f.salary":"Annual salary (£)","f.ownpct":"Your pension contribution (% of salary)","f.emppct":"Employer pension contribution (% of salary)","f.msav":"Monthly savings contribution (£)",
     "f.ret":"Expected investment return (% / yr)","f.infl":"Inflation assumption (% / yr)","f.spend":"Target spending (£ / yr, take-home)","f.legacy":"Amount to leave behind (£, today's money)",
     "f.nistart":"Year you started NI contributions","f.endage":"Plan until age","f.sp":"Full State Pension (£ / yr)","f.spa":"State Pension age (override)",
     "hint.spa":"Leave blank to calculate from your date of birth",
     "re.headline":"Earliest you can retire","re.age":"age","re.inyear":"in {y}","re.never":"Not achievable by 75 on these numbers — raise contributions or returns, or lower target spending / legacy.",
-    "k.pot":"Pot today (savings + pension)","k.potret":"Projected pot at retirement","k.lump":"Tax-free lump sum (25%)","k.spa":"State Pension age","k.spamt":"Estimated State Pension","k.access":"Private pension access age","k.realret":"Real return (after inflation)","k.qy":"Qualifying NI years by then","k.legacy":"Legacy preserved",
+    "k.pot":"Pot today (savings + pension)","k.potret":"Projected pot at retirement","k.lump":"Tax-free lump sum (25%)","k.spa":"State Pension age","k.spamt":"Estimated State Pension","k.access":"Private pension access age","k.realret":"Real return (after inflation)","k.qy":"Qualifying NI years by then","k.legacy":"Legacy preserved","k.penin":"Pension paid in / yr","grp.assume":"Details & assumptions (rarely change)","grp.balances":"Your balances & targets (update as they change)",
     "re.bridge":"Bridge note: before age {n} only your savings can be used (private pension is locked), so savings must cover spending from retirement to {n}.",
     "test.title":"Test a specific retirement age","test.age":"Retire at age","test.ok":"Works — the pot lasts to age {e}, leaving {s} (today's money, at or above your legacy).","test.fail":"Falls short — the money runs out at age {a}.","test.bridge":"Falls short — savings run out at age {a}, before your private pension unlocks at {n}.","test.legacy":"Falls short — the pot drops below your legacy of {l} at age {a}.",
     "chart.title":"Projected total pot by age",
@@ -1242,12 +1242,12 @@ const Retire=(function(){
    zh:{
     "sec.input":"你的信息与假设","sec.insights":"退休展望",
     "f.dob":"出生年月 (YYYYMM)","f.savings":"当前储蓄 / ISA / 投资 (£)","f.pension":"当前私人养老金 (£)",
-    "f.mpen":"每月养老金缴纳 (£, 本人+雇主)","f.msav":"每月储蓄缴纳 (£)",
+    "f.salary":"年薪 (£)","f.ownpct":"本人养老金缴纳 (占年薪 %)","f.emppct":"雇主养老金缴纳 (占年薪 %)","f.msav":"每月储蓄缴纳 (£)",
     "f.ret":"预期投资回报 (% / 年)","f.infl":"通胀假设 (% / 年)","f.spend":"目标支出 (£ / 年, 税后到手)","f.legacy":"计划留存金额 (£, 现值)",
     "f.nistart":"开始缴纳国民保险的年份","f.endage":"规划至年龄","f.sp":"全额国家养老金 (£ / 年)","f.spa":"国家养老金年龄(覆盖)",
     "hint.spa":"留空则按出生年月自动计算",
     "re.headline":"最早可退休","re.age":"岁","re.inyear":"于 {y} 年","re.never":"按当前数据 75 岁前无法实现 — 请提高缴纳/回报,或降低支出/留存。",
-    "k.pot":"当前资产 (储蓄+养老金)","k.potret":"退休时预计资产","k.lump":"免税提取 (25%)","k.spa":"国家养老金年龄","k.spamt":"预计国家养老金","k.access":"私人养老金可取年龄","k.realret":"实际回报(扣通胀)","k.qy":"届时合格缴纳年数","k.legacy":"留存金额",
+    "k.pot":"当前资产 (储蓄+养老金)","k.potret":"退休时预计资产","k.lump":"免税提取 (25%)","k.spa":"国家养老金年龄","k.spamt":"预计国家养老金","k.access":"私人养老金可取年龄","k.realret":"实际回报(扣通胀)","k.qy":"届时合格缴纳年数","k.legacy":"留存金额","k.penin":"每年养老金缴纳","grp.assume":"信息与假设(很少改动)","grp.balances":"余额与目标(随变动更新)",
     "re.bridge":"过渡提示:{n} 岁前只能动用储蓄(私人养老金锁定),故储蓄需覆盖退休至 {n} 岁的支出。",
     "test.title":"测试指定退休年龄","test.age":"于此年龄退休","test.ok":"可行 — 资产可维持至 {e} 岁,届时剩余 {s}(现值,不低于留存)。","test.fail":"不足 — 资金将在 {a} 岁耗尽。","test.bridge":"不足 — 储蓄将在 {a} 岁耗尽,早于私人养老金 {n} 岁解锁。","test.legacy":"不足 — 资产将在 {a} 岁跌破留存金额 {l}。",
     "chart.title":"各年龄预计资产总额",
@@ -1273,7 +1273,7 @@ const Retire=(function(){
     const c=cfg(),a0=ageNow();if(a0==null)return null;
     const rr=(1+num(c.returnPct)/100)/(1+num(c.inflationPct)/100)-1;
     const end=num(c.endAge)||95,nmpa=nmpaFor(),spa=spaFor(),sp=statePensionAnnual();
-    const annPen=num(c.monthlyPension)*12,annSav=num(c.monthlySavings)*12,spend=num(c.spendYear),legacy=num(c.legacy);
+    const annPen=num(c.salary)*(num(c.pensionOwnPct)+num(c.pensionEmployerPct))/100,annSav=num(c.monthlySavings)*12,spend=num(c.spendYear),legacy=num(c.legacy);
     let sav=num(c.savings),pen=num(c.pension),potAtRet=null,lumpAmt=0,lumpTaken=false;
     const L=Math.max(nmpa,R);
     const series=[];let fail=false,failAge=null,bridgeFail=false,legacyFail=false;
@@ -1321,26 +1321,32 @@ const Retire=(function(){
     const c=cfg();
     const f=(id,label,val,step,hint)=>`<label class="field">${label}<input type="${step==null?"text":"number"}" ${step?`step="${step}"`:""} id="re_${id}" value="${val==null?"":val}">${hint?`<span class="sub" style="color:var(--muted)">${hint}</span>`:""}</label>`;
     return `<section class="section"><h2>${t("sec.input")}</h2>
+      <div class="eyebrow">${t("grp.assume")}</div>
       <div class="grid">
         ${f("dob",t("f.dob"),c.dob,null)}
+        ${f("salary",t("f.salary"),c.salary,"100")}
         ${f("niStartYear",t("f.nistart"),c.niStartYear,"1")}
-        ${f("savings",t("f.savings"),c.savings,"100")}
-        ${f("pension",t("f.pension"),c.pension,"100")}
-        ${f("monthlyPension",t("f.mpen"),c.monthlyPension,"10")}
+        ${f("pensionOwnPct",t("f.ownpct"),c.pensionOwnPct,"0.1")}
+        ${f("pensionEmployerPct",t("f.emppct"),c.pensionEmployerPct,"0.1")}
         ${f("monthlySavings",t("f.msav"),c.monthlySavings,"10")}
-        ${f("spendYear",t("f.spend"),c.spendYear,"500")}
-        ${f("legacy",t("f.legacy"),c.legacy,"1000")}
         ${f("returnPct",t("f.ret"),c.returnPct,"0.1")}
         ${f("inflationPct",t("f.infl"),c.inflationPct,"0.1")}
         ${f("endAge",t("f.endage"),c.endAge,"1")}
         ${f("statePensionYear",t("f.sp"),c.statePensionYear,"50")}
         ${f("spaOverride",t("f.spa"),c.spaOverride,"1",t("hint.spa"))}
+      </div>
+      <div class="eyebrow" style="margin-top:18px">${t("grp.balances")}</div>
+      <div class="grid">
+        ${f("savings",t("f.savings"),c.savings,"100")}
+        ${f("pension",t("f.pension"),c.pension,"100")}
+        ${f("spendYear",t("f.spend"),c.spendYear,"500")}
+        ${f("legacy",t("f.legacy"),c.legacy,"1000")}
       </div></section>`;
   }
   function insightsSection(){return `<section class="section"><h2>${t("sec.insights")}</h2><div id="retireResult"></div></section>`;}
   function recompute(){
     const c=cfg();
-    ["dob","niStartYear","savings","pension","monthlyPension","monthlySavings","spendYear","legacy","returnPct","inflationPct","endAge","statePensionYear","spaOverride"].forEach(id=>{const el=document.getElementById("re_"+id);if(el)c[id]=el.value;});
+    ["dob","salary","niStartYear","pensionOwnPct","pensionEmployerPct","monthlySavings","savings","pension","spendYear","legacy","returnPct","inflationPct","endAge","statePensionYear","spaOverride"].forEach(id=>{const el=document.getElementById("re_"+id);if(el)c[id]=el.value;});
     const box=document.getElementById("retireResult");if(!box)return;
     const a0=ageNow();
     if(a0==null){box.innerHTML=`<div class="demo-note">${t("f.dob")}: YYYYMM</div>`;return;}
@@ -1358,6 +1364,7 @@ const Retire=(function(){
       <div class="kpi"><div class="k-label">${t("k.spa")}</div><div class="k-value">${Math.round(spa)}</div></div>
       <div class="kpi"><div class="k-label">${t("k.spamt")}</div><div class="k-value">${gbp(sp)}</div><div class="k-sub">${t("k.qy")}: ${qy}</div></div>
       <div class="kpi"><div class="k-label">${t("k.realret")}</div><div class="k-value">${(rr*100).toFixed(1)}%</div></div>
+      <div class="kpi"><div class="k-label">${t("k.penin")}</div><div class="k-value">${gbp(num(c.salary)*(num(c.pensionOwnPct)+num(c.pensionEmployerPct))/100)}</div><div class="k-sub">${gbp(num(c.salary)*num(c.pensionOwnPct)/100)} + ${gbp(num(c.salary)*num(c.pensionEmployerPct)/100)}</div></div>
     </div>`;
     const bridge=`<div class="sub" style="margin-top:8px;color:var(--muted)">${t("re.bridge",{n:nmpa})}</div>`;
     const chart=simR?`<div class="subcard"><div class="eyebrow">${t("chart.title")}</div>${chartSVG(simR,R)}</div>`:"";
@@ -1378,7 +1385,7 @@ const Retire=(function(){
     const tn=document.getElementById("re_testAge");if(tn)tn.oninput=()=>{c.testAge=tn.value;recompute();};
   }
   function render(){document.getElementById("app").innerHTML=inputSection()+insightsSection();wire();recompute();}
-  function wire(){["dob","niStartYear","savings","pension","monthlyPension","monthlySavings","spendYear","legacy","returnPct","inflationPct","endAge","statePensionYear","spaOverride"].forEach(id=>{const el=document.getElementById("re_"+id);if(el)el.oninput=recompute;});}
+  function wire(){["dob","salary","niStartYear","pensionOwnPct","pensionEmployerPct","monthlySavings","savings","pension","spendYear","legacy","returnPct","inflationPct","endAge","statePensionYear","spaOverride"].forEach(id=>{const el=document.getElementById("re_"+id);if(el)el.oninput=recompute;});}
   function exportSheets(){
     const R=earliest();const sim=R!=null?simulate(R):simulate(num(cfg().testAge)||60);
     const b=parseYm(cfg().dob);
@@ -1397,7 +1404,7 @@ function paint(){
   document.getElementById("tabnav").innerHTML=TABS.map(tb=>`<button class="tab ${APP.tab===tb.id?"active":""} ${tb.mod?"":"soon"}" data-tab="${tb.id}">${chrome("nav."+tb.id)}</button>`).join("");
   document.querySelectorAll("#tabnav [data-tab]").forEach(b=>{const tb=TABS.find(x=>x.id===b.dataset.tab);if(tb&&tb.mod)b.onclick=()=>{APP.tab=b.dataset.tab;paint();};});
   const active=TABS.find(x=>x.id===APP.tab);
-  document.documentElement.setAttribute("data-accent",active&&active.id==="pan"?"pan":"");
+  document.documentElement.setAttribute("data-accent",active&&active.id==="pan"?"pan":(active&&active.id==="retire"?"retire":""));
   if(active&&active.mod){active.mod.render();}
   else{document.getElementById("app").innerHTML=`<section class="section"><div class="eyebrow">${chrome("nav.soon")}</div><h2>${chrome("nav."+APP.tab)}</h2><p style="color:var(--muted)">This tab will be built when you share that spreadsheet.</p></section>`;}
 }
