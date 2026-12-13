@@ -113,7 +113,7 @@
 
   <div class="topbar">
     <div class="brand"><span class="leaf">●</span> <span data-chrome="app.title"></span></div>
-    <span class="ver">v3.2</span>
+    <span class="ver">v3.4</span>
     <div class="spacer"></div>
     <span class="ver" id="saveStatus" style="opacity:.75"></span><button class="btn sm" id="backupBtn" data-chrome="backup.btn" style="margin-right:2px"></button><button class="btn sm" id="exportBtn" data-chrome="export.btn" style="margin-right:2px"></button><span class="seg" id="themeSeg"><button data-theme-set="light" data-chrome="toggle.theme.light"></button><button data-theme-set="dark" data-chrome="toggle.theme.dark"></button></span>
     <span class="seg" id="langSeg"><button data-lang-set="en">EN</button><button data-lang-set="zh">中文</button></span>
@@ -125,8 +125,8 @@
 
 const APP={theme:"light",lang:"en",tab:"mortgage"};
 const CHROME={
- en:{"app.title":"Life Tracker","demo.note":"Demo preview — switch tabs at the top. Changes aren't saved here; the real app will save everything.","toggle.theme.light":"Light","toggle.theme.dark":"Dark","nav.mortgage":"Mortgage","nav.pay":"Pay Summary","nav.fire":"FIRE / Projections","nav.cycle":"Cycle","nav.weight":"Weight","nav.yoyo":"Yoyo's Milestones","nav.pan":"Project Pan","nav.makeup":"Makeup Pan","nav.nursery":"Nursery Fees","nav.soon":"coming soon","export.btn":"Export","backup.btn":"Backup"},
- zh:{"app.title":"\u751f\u6d3b\u8bb0\u5f55","demo.note":"\u6f14\u793a\u9884\u89c8 \u2014 \u5728\u9876\u90e8\u5207\u6362\u6807\u7b7e\u9875\u3002\u6539\u52a8\u4e0d\u4f1a\u4fdd\u5b58\uff1b\u6b63\u5f0f\u7248\u4f1a\u4fdd\u5b58\u6240\u6709\u6570\u636e\u3002","toggle.theme.light":"\u6d45\u8272","toggle.theme.dark":"\u6df1\u8272","nav.mortgage":"\u623f\u8d37","nav.pay":"\u5de5\u8d44\u6c47\u603b","nav.fire":"\u8d22\u52a1\u81ea\u7531 / \u9884\u6d4b","nav.cycle":"\u6708\u7ecf\u5468\u671f","nav.weight":"\u4f53\u91cd","nav.yoyo":"Yoyo \u6210\u957f\u91cc\u7a0b\u7891","nav.makeup":"\u5316\u5986\u54c1\u6d88\u8017","nav.nursery":"\u6258\u513f\u8d39\u7528","nav.soon":"\u5373\u5c06\u63a8\u51fa"}
+ en:{"app.title":"Life Tracker","demo.note":"Demo preview — switch tabs at the top. Changes aren't saved here; the real app will save everything.","toggle.theme.light":"Light","toggle.theme.dark":"Dark","nav.mortgage":"Mortgage","nav.pay":"Pay Summary","nav.retire":"Retirement Plan","nav.fire":"FIRE / Projections","nav.cycle":"Cycle","nav.weight":"Weight","nav.yoyo":"Yoyo's Milestones","nav.pan":"Project Pan","nav.makeup":"Makeup Pan","nav.nursery":"Nursery Fees","nav.soon":"coming soon","export.btn":"Export","backup.btn":"Backup"},
+ zh:{"app.title":"\u751f\u6d3b\u8bb0\u5f55","demo.note":"\u6f14\u793a\u9884\u89c8 \u2014 \u5728\u9876\u90e8\u5207\u6362\u6807\u7b7e\u9875\u3002\u6539\u52a8\u4e0d\u4f1a\u4fdd\u5b58\uff1b\u6b63\u5f0f\u7248\u4f1a\u4fdd\u5b58\u6240\u6709\u6570\u636e\u3002","toggle.theme.light":"\u6d45\u8272","toggle.theme.dark":"\u6df1\u8272","nav.mortgage":"\u623f\u8d37","nav.pay":"\u5de5\u8d44\u6c47\u603b","nav.retire":"退休规划","nav.fire":"\u8d22\u52a1\u81ea\u7531 / \u9884\u6d4b","nav.cycle":"\u6708\u7ecf\u5468\u671f","nav.weight":"\u4f53\u91cd","nav.yoyo":"Yoyo \u6210\u957f\u91cc\u7a0b\u7891","nav.makeup":"\u5316\u5986\u54c1\u6d88\u8017","nav.nursery":"\u6258\u513f\u8d39\u7528","nav.soon":"\u5373\u5c06\u63a8\u51fa"}
 };
 function chrome(k){return (CHROME[APP.lang]&&CHROME[APP.lang][k])||CHROME.en[k]||k;}
 
@@ -1222,7 +1222,173 @@ function exportSheets(){
 }
 return {render, getDoc:()=>state.doc, exportRows, exportSheets};
 })();
-const TABS=[{id:"mortgage",mod:Mortgage},{id:"pay",mod:Pay},{id:"fire"},{id:"cycle"},{id:"weight"},{id:"yoyo"},{id:"pan",mod:Pan},{id:"nursery"}];
+const Retire=(function(){
+  const DEFAULT={dob:"1990-08",savings:0,pension:0,monthlyPension:0,monthlySavings:0,returnPct:5,inflationPct:2.5,spendYear:40000,legacy:0,niStartYear:2012,endAge:95,statePensionYear:11973,spaOverride:"",testAge:60};
+  const STRINGS={
+   en:{
+    "sec.input":"Your details & assumptions","sec.insights":"Your retirement outlook",
+    "f.dob":"Date of birth (YYYYMM)","f.savings":"Current savings / ISA / investments (£)","f.pension":"Current private pension pot (£)",
+    "f.mpen":"Monthly pension contribution (£, you + employer)","f.msav":"Monthly savings contribution (£)",
+    "f.ret":"Expected investment return (% / yr)","f.infl":"Inflation assumption (% / yr)","f.spend":"Target spending (£ / yr, take-home)","f.legacy":"Amount to leave behind (£, today's money)",
+    "f.nistart":"Year you started NI contributions","f.endage":"Plan until age","f.sp":"Full State Pension (£ / yr)","f.spa":"State Pension age (override)",
+    "hint.spa":"Leave blank to calculate from your date of birth",
+    "re.headline":"Earliest you can retire","re.age":"age","re.inyear":"in {y}","re.never":"Not achievable by 75 on these numbers — raise contributions or returns, or lower target spending / legacy.",
+    "k.pot":"Pot today (savings + pension)","k.potret":"Projected pot at retirement","k.lump":"Tax-free lump sum (25%)","k.spa":"State Pension age","k.spamt":"Estimated State Pension","k.access":"Private pension access age","k.realret":"Real return (after inflation)","k.qy":"Qualifying NI years by then","k.legacy":"Legacy preserved",
+    "re.bridge":"Bridge note: before age {n} only your savings can be used (private pension is locked), so savings must cover spending from retirement to {n}.",
+    "test.title":"Test a specific retirement age","test.age":"Retire at age","test.ok":"Works — the pot lasts to age {e}, leaving {s} (today's money, at or above your legacy).","test.fail":"Falls short — the money runs out at age {a}.","test.bridge":"Falls short — savings run out at age {a}, before your private pension unlocks at {n}.","test.legacy":"Falls short — the pot drops below your legacy of {l} at age {a}.",
+    "chart.title":"Projected total pot by age",
+    "note.assume":"Today's money (inflation-adjusted); contributions assumed to rise with inflation. Target spending is take-home: savings/ISA are treated as tax-free and drawn first, 25% of the pension is taken tax-free at access (age {n} or retirement if later), and the rest is taxed as income with your State Pension at 2026/27 rates. A planning estimate, not advice."
+   },
+   zh:{
+    "sec.input":"你的信息与假设","sec.insights":"退休展望",
+    "f.dob":"出生年月 (YYYYMM)","f.savings":"当前储蓄 / ISA / 投资 (£)","f.pension":"当前私人养老金 (£)",
+    "f.mpen":"每月养老金缴纳 (£, 本人+雇主)","f.msav":"每月储蓄缴纳 (£)",
+    "f.ret":"预期投资回报 (% / 年)","f.infl":"通胀假设 (% / 年)","f.spend":"目标支出 (£ / 年, 税后到手)","f.legacy":"计划留存金额 (£, 现值)",
+    "f.nistart":"开始缴纳国民保险的年份","f.endage":"规划至年龄","f.sp":"全额国家养老金 (£ / 年)","f.spa":"国家养老金年龄(覆盖)",
+    "hint.spa":"留空则按出生年月自动计算",
+    "re.headline":"最早可退休","re.age":"岁","re.inyear":"于 {y} 年","re.never":"按当前数据 75 岁前无法实现 — 请提高缴纳/回报,或降低支出/留存。",
+    "k.pot":"当前资产 (储蓄+养老金)","k.potret":"退休时预计资产","k.lump":"免税提取 (25%)","k.spa":"国家养老金年龄","k.spamt":"预计国家养老金","k.access":"私人养老金可取年龄","k.realret":"实际回报(扣通胀)","k.qy":"届时合格缴纳年数","k.legacy":"留存金额",
+    "re.bridge":"过渡提示:{n} 岁前只能动用储蓄(私人养老金锁定),故储蓄需覆盖退休至 {n} 岁的支出。",
+    "test.title":"测试指定退休年龄","test.age":"于此年龄退休","test.ok":"可行 — 资产可维持至 {e} 岁,届时剩余 {s}(现值,不低于留存)。","test.fail":"不足 — 资金将在 {a} 岁耗尽。","test.bridge":"不足 — 储蓄将在 {a} 岁耗尽,早于私人养老金 {n} 岁解锁。","test.legacy":"不足 — 资产将在 {a} 岁跌破留存金额 {l}。",
+    "chart.title":"各年龄预计资产总额",
+    "note.assume":"现值(已扣通胀);假设缴纳随通胀增长。目标支出为税后到手:储蓄/ISA 视为免税并优先动用,养老金在可取时(约 {n} 岁或退休时)免税提取 25%,其余与国家养老金按 2026/27 税率计税。此为规划估算,非投资建议。"
+   }
+  };
+  const state={doc:STORE.load("retire")||{config:JSON.parse(JSON.stringify(DEFAULT))}};
+  if(!state.doc.config)state.doc.config=JSON.parse(JSON.stringify(DEFAULT));
+  Object.keys(DEFAULT).forEach(k=>{if(state.doc.config[k]===undefined)state.doc.config[k]=DEFAULT[k];});
+  function t(k,vars){let L=STRINGS[APP.lang]||STRINGS.en;let s=L[k]||STRINGS.en[k]||k;if(vars)Object.keys(vars).forEach(x=>{s=s.split("{"+x+"}").join(vars[x]);});return s;}
+  function cfg(){return state.doc.config;}
+  function num(v){const x=parseFloat(v);return isNaN(x)?0:x;}
+  function gbp(n){const neg=n<0;n=Math.abs(Math.round(n));return (neg?"−":"")+"£"+n.toLocaleString("en-GB");}
+  function parseYm(s){const d=String(s||"").replace(/[^0-9]/g,"");if(d.length<6)return null;return {y:+d.slice(0,4),m:+d.slice(4,6)};}
+  function ageNow(){const b=parseYm(cfg().dob);if(!b)return null;const now=new Date();return (now.getFullYear()-b.y)+((now.getMonth()+1)-b.m)/12;}
+  function spaFor(){const o=cfg().spaOverride;if(o!==""&&o!=null&&!isNaN(parseFloat(o)))return parseFloat(o);const b=parseYm(cfg().dob);if(!b)return 67;const by=b.y;if(by<1960)return 66;if(by<=1977)return 67;return 68;}
+  function nmpaFor(){const b=parseYm(cfg().dob);if(!b)return 57;const reaches55=new Date(b.y+55,b.m-1,1);const cut=new Date(2028,3,6);return reaches55<cut?55:57;}
+  function qualifyingYears(){const b=parseYm(cfg().dob);const start=parseFloat(cfg().niStartYear);if(!b||isNaN(start))return 0;const spaYear=b.y+spaFor();let qy=spaYear-start;if(qy<0)qy=0;return Math.min(35,qy);}
+  function statePensionAnnual(){const full=num(cfg().statePensionYear);const qy=qualifyingYears();if(qy<10)return 0;return full*qy/35;}
+  function taxRet(income){if(income<=0)return 0;let pa=12570;if(income>100000)pa=Math.max(0,pa-(income-100000)/2);const brEnd=pa+37700;let tax=0;if(income>pa)tax+=0.20*(Math.min(income,brEnd)-pa);if(income>brEnd)tax+=0.40*(Math.min(income,125140)-brEnd);if(income>125140)tax+=0.45*(income-125140);return tax;}
+  function grossForNet(net,spGross,penAvail){const f=P=>P-(taxRet(spGross+P)-taxRet(spGross));if(f(penAvail)<net-0.01)return {P:penAvail,ok:false};let lo=0,hi=penAvail;for(let i=0;i<64;i++){const m=(lo+hi)/2;if(f(m)<net)lo=m;else hi=m;}return {P:hi,ok:true};}
+  function simulate(R){
+    const c=cfg(),a0=ageNow();if(a0==null)return null;
+    const rr=(1+num(c.returnPct)/100)/(1+num(c.inflationPct)/100)-1;
+    const end=num(c.endAge)||95,nmpa=nmpaFor(),spa=spaFor(),sp=statePensionAnnual();
+    const annPen=num(c.monthlyPension)*12,annSav=num(c.monthlySavings)*12,spend=num(c.spendYear),legacy=num(c.legacy);
+    let sav=num(c.savings),pen=num(c.pension),potAtRet=null,lumpAmt=0,lumpTaken=false;
+    const L=Math.max(nmpa,R);
+    const series=[];let fail=false,failAge=null,bridgeFail=false,legacyFail=false;
+    for(let age=Math.floor(a0);age<=end;age++){
+      series.push({age,sav:Math.round(sav),pen:Math.round(pen),total:Math.round(sav+pen)});
+      if(age>=R&&potAtRet==null)potAtRet=sav+pen;
+      if(age<R){sav=sav*(1+rr)+annSav;pen=pen*(1+rr)+annPen;continue;}
+      sav*=(1+rr);pen*=(1+rr);
+      if(age>=L&&!lumpTaken){const lump=0.25*Math.max(0,pen);sav+=lump;pen-=lump;lumpAmt=lump;lumpTaken=true;}
+      const spGross=(age>=spa)?sp:0;
+      const spNet=spGross-taxRet(spGross);
+      let remain=spend-spNet;
+      if(remain>0.01){
+        if(age<nmpa){sav-=remain;if(sav<-1&&!fail){fail=true;bridgeFail=true;failAge=age;}}
+        else{const fromSav=Math.min(Math.max(sav,0),remain);sav-=fromSav;remain-=fromSav;if(remain>0.01){const g=grossForNet(remain,spGross,Math.max(pen,0));pen-=g.P;if((!g.ok||pen<-1)&&!fail){fail=true;failAge=age;}}}
+      }
+      if((sav+pen)<legacy-1&&!fail){fail=true;legacyFail=true;failAge=age;}
+    }
+    return {series,fail,failAge,bridgeFail,legacyFail,endTotal:sav+pen,potAtRet:potAtRet==null?sav+pen:potAtRet,rr,nmpa,spa,sp,end,lumpAmt,legacy};
+  }
+  function earliest(){const a0=ageNow();if(a0==null)return null;for(let R=Math.ceil(a0);R<=75;R++){const s=simulate(R);if(s&&!s.fail)return R;}return null;}
+  function chartSVG(sim,R){
+    const s=sim.series;if(!s||!s.length)return"";
+    const W=680,H=230,padL=54,padR=14,padT=14,padB=30;
+    const maxT=Math.max(1,...s.map(p=>p.total));
+    const minA=s[0].age,maxA=s[s.length-1].age;
+    const X=a=>padL+(a-minA)/Math.max(1,(maxA-minA))*(W-padL-padR);
+    const Y=v=>padT+(1-v/maxT)*(H-padT-padB);
+    const line=s.map((p,i)=>(i?"L":"M")+X(p.age).toFixed(1)+" "+Y(p.total).toFixed(1)).join(" ");
+    const area=line+" L"+X(maxA).toFixed(1)+" "+Y(0).toFixed(1)+" L"+X(minA).toFixed(1)+" "+Y(0).toFixed(1)+" Z";
+    const vline=(age,label,col,dash)=>age>=minA&&age<=maxA?`<line x1="${X(age).toFixed(1)}" y1="${padT}" x2="${X(age).toFixed(1)}" y2="${H-padB}" stroke="${col}" stroke-width="1.5" ${dash?'stroke-dasharray="4 3"':''}/><text x="${X(age).toFixed(1)}" y="${H-padB+16}" text-anchor="middle" font-size="11" fill="${col}">${label}</text>`:"";
+    const yticks=[0,0.5,1].map(f=>{const v=maxT*f;return `<text x="${padL-6}" y="${(Y(v)+4).toFixed(1)}" text-anchor="end" font-size="10" fill="var(--muted)">${gbp(v)}</text><line x1="${padL}" y1="${Y(v).toFixed(1)}" x2="${W-padR}" y2="${Y(v).toFixed(1)}" stroke="var(--line)" stroke-width="1"/>`;}).join("");
+    return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;max-width:720px">
+      ${yticks}
+      <path d="${area}" fill="var(--primary)" opacity="0.12"/>
+      <path d="${line}" fill="none" stroke="var(--primary)" stroke-width="2.5"/>
+      ${vline(R,String(R),"var(--accent2,#9750c9)",false)}
+      ${vline(sim.nmpa,String(sim.nmpa),"var(--muted)",true)}
+      ${vline(sim.spa,String(Math.round(sim.spa)),"var(--muted)",true)}
+      <text x="${padL}" y="${H-6}" font-size="10" fill="var(--muted)">${t("re.age")} ${minA}</text>
+      <text x="${W-padR}" y="${H-6}" text-anchor="end" font-size="10" fill="var(--muted)">${maxA}</text>
+    </svg>`;
+  }
+  function inputSection(){
+    const c=cfg();
+    const f=(id,label,val,step,hint)=>`<label class="field">${label}<input type="${step==null?"text":"number"}" ${step?`step="${step}"`:""} id="re_${id}" value="${val==null?"":val}">${hint?`<span class="sub" style="color:var(--muted)">${hint}</span>`:""}</label>`;
+    return `<section class="section"><h2>${t("sec.input")}</h2>
+      <div class="grid">
+        ${f("dob",t("f.dob"),c.dob,null)}
+        ${f("niStartYear",t("f.nistart"),c.niStartYear,"1")}
+        ${f("savings",t("f.savings"),c.savings,"100")}
+        ${f("pension",t("f.pension"),c.pension,"100")}
+        ${f("monthlyPension",t("f.mpen"),c.monthlyPension,"10")}
+        ${f("monthlySavings",t("f.msav"),c.monthlySavings,"10")}
+        ${f("spendYear",t("f.spend"),c.spendYear,"500")}
+        ${f("legacy",t("f.legacy"),c.legacy,"1000")}
+        ${f("returnPct",t("f.ret"),c.returnPct,"0.1")}
+        ${f("inflationPct",t("f.infl"),c.inflationPct,"0.1")}
+        ${f("endAge",t("f.endage"),c.endAge,"1")}
+        ${f("statePensionYear",t("f.sp"),c.statePensionYear,"50")}
+        ${f("spaOverride",t("f.spa"),c.spaOverride,"1",t("hint.spa"))}
+      </div></section>`;
+  }
+  function insightsSection(){return `<section class="section"><h2>${t("sec.insights")}</h2><div id="retireResult"></div></section>`;}
+  function recompute(){
+    const c=cfg();
+    ["dob","niStartYear","savings","pension","monthlyPension","monthlySavings","spendYear","legacy","returnPct","inflationPct","endAge","statePensionYear","spaOverride"].forEach(id=>{const el=document.getElementById("re_"+id);if(el)c[id]=el.value;});
+    const box=document.getElementById("retireResult");if(!box)return;
+    const a0=ageNow();
+    if(a0==null){box.innerHTML=`<div class="demo-note">${t("f.dob")}: YYYYMM</div>`;return;}
+    const R=earliest(),spa=spaFor(),nmpa=nmpaFor(),sp=statePensionAnnual(),qy=qualifyingYears();
+    const rr=(1+num(c.returnPct)/100)/(1+num(c.inflationPct)/100)-1;
+    const b=parseYm(c.dob);
+    const headline=R==null?`<div class="k-value" style="color:var(--neg)">—</div><div class="sub">${t("re.never")}</div>`
+      :`<div style="font-size:34px;font-weight:800;color:var(--primary)">${R} <span style="font-size:16px;font-weight:600;color:var(--muted)">${t("re.age")}</span></div><div class="sub">${t("re.inyear",{y:b.y+R})}</div>`;
+    const simR=R!=null?simulate(R):null;
+    const kpis=`<div class="kpis">
+      <div class="kpi"><div class="k-label">${t("k.pot")}</div><div class="k-value">${gbp(num(c.savings)+num(c.pension))}</div></div>
+      ${simR?`<div class="kpi"><div class="k-label">${t("k.potret")}</div><div class="k-value">${gbp(simR.potAtRet)}</div></div>`:""}
+      ${simR?`<div class="kpi"><div class="k-label">${t("k.lump")}</div><div class="k-value">${gbp(simR.lumpAmt)}</div></div>`:""}
+      <div class="kpi"><div class="k-label">${t("k.access")}</div><div class="k-value">${nmpa}</div></div>
+      <div class="kpi"><div class="k-label">${t("k.spa")}</div><div class="k-value">${Math.round(spa)}</div></div>
+      <div class="kpi"><div class="k-label">${t("k.spamt")}</div><div class="k-value">${gbp(sp)}</div><div class="k-sub">${t("k.qy")}: ${qy}</div></div>
+      <div class="kpi"><div class="k-label">${t("k.realret")}</div><div class="k-value">${(rr*100).toFixed(1)}%</div></div>
+    </div>`;
+    const bridge=`<div class="sub" style="margin-top:8px;color:var(--muted)">${t("re.bridge",{n:nmpa})}</div>`;
+    const chart=simR?`<div class="subcard"><div class="eyebrow">${t("chart.title")}</div>${chartSVG(simR,R)}</div>`:"";
+    const tAge=num(c.testAge)||60;
+    const simT=simulate(tAge);
+    let testRes="";
+    if(simT){
+      if(!simT.fail)testRes=`<span class="pill ok">✓</span> ${t("test.ok",{e:simT.end,s:gbp(simT.endTotal)})}`;
+      else if(simT.bridgeFail)testRes=`<span class="pill warn">!</span> ${t("test.bridge",{a:simT.failAge,n:nmpa})}`;
+      else if(simT.legacyFail)testRes=`<span class="pill warn">!</span> ${t("test.legacy",{a:simT.failAge,l:gbp(num(c.legacy))})}`;
+      else testRes=`<span class="pill warn">!</span> ${t("test.fail",{a:simT.failAge})}`;
+    }
+    const test=`<div class="subcard"><div class="eyebrow">${t("test.title")}</div>
+      <label class="field" style="max-width:200px">${t("test.age")}<input type="number" step="1" id="re_testAge" value="${tAge}"></label>
+      <div style="margin-top:10px">${testRes}</div></div>`;
+    box.innerHTML=`<div class="subcard"><div class="eyebrow">${t("re.headline")}</div>${headline}${bridge}</div>${kpis}${chart}${test}
+      <div class="sub" style="margin-top:12px;color:var(--muted)">${t("note.assume",{n:nmpa})}</div>`;
+    const tn=document.getElementById("re_testAge");if(tn)tn.oninput=()=>{c.testAge=tn.value;recompute();};
+  }
+  function render(){document.getElementById("app").innerHTML=inputSection()+insightsSection();wire();recompute();}
+  function wire(){["dob","niStartYear","savings","pension","monthlyPension","monthlySavings","spendYear","legacy","returnPct","inflationPct","endAge","statePensionYear","spaOverride"].forEach(id=>{const el=document.getElementById("re_"+id);if(el)el.oninput=recompute;});}
+  function exportSheets(){
+    const R=earliest();const sim=R!=null?simulate(R):simulate(num(cfg().testAge)||60);
+    const b=parseYm(cfg().dob);
+    const rows=sim?sim.series.map(p=>[p.age,(b?b.y+p.age:""),p.sav,p.pen,p.total]):[];
+    return {filename:"retirement-plan",sheets:[{name:"Projection",headers:["Age","Year","Savings","Pension","Total pot"],rows}]};
+  }
+  function exportRows(){const e=exportSheets();return {filename:e.filename,headers:e.sheets[0].headers,rows:e.sheets[0].rows};}
+  return {render,getDoc:()=>state.doc,exportRows,exportSheets};
+})();
+const TABS=[{id:"mortgage",mod:Mortgage},{id:"pay",mod:Pay},{id:"retire",mod:Retire},{id:"cycle"},{id:"weight"},{id:"yoyo"},{id:"pan",mod:Pan},{id:"nursery"}];
 function paint(){
   document.documentElement.setAttribute("data-theme",APP.theme);
   document.querySelectorAll("[data-chrome]").forEach(el=>el.textContent=chrome(el.getAttribute("data-chrome")));
@@ -1237,7 +1403,7 @@ function paint(){
 }
 document.querySelectorAll("#themeSeg button").forEach(b=>b.onclick=()=>{APP.theme=b.dataset.themeSet;paint();});
 document.querySelectorAll("#langSeg button").forEach(b=>b.onclick=()=>{APP.lang=b.dataset.langSet;paint();});
-const MODS=[["mortgage",Mortgage],["pay",Pay],["pan",Pan]];
+const MODS=[["mortgage",Mortgage],["pay",Pay],["pan",Pan],["retire",Retire]];
 function saveAll(){MODS.forEach(([k,m])=>{try{if(m.getDoc)STORE.save(k,m.getDoc());}catch(e){}});const el=document.getElementById("saveStatus");if(el)el.textContent="\u2713 "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});}
 setInterval(saveAll,1500);window.addEventListener("beforeunload",saveAll);
 
